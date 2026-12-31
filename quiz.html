@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Knowledge Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 30px 15px;
+        }
+        .quiz-box {
+            background-color: white;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 25px;
+            border: 2px solid #333;
+            border-radius: 8px;
+        }
+        .option {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+            background-color: #ffffff;
+            border: 2px solid #333;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .option:hover {
+            background-color: #e6e6e6;
+        }
+        .btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        #result-box {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>General Knowledge Quiz</h1>
+
+    <div class="quiz-box" id="quiz-box">
+        <p id="progress">Question 1 of 7</p>
+        <h2 id="question">Question text will load here</h2>
+
+        <button class="option" onclick="selectAnswer(0)"></button>
+        <button class="option" onclick="selectAnswer(1)"></button>
+        <button class="option" onclick="selectAnswer(2)"></button>
+        <button class="option" onclick="selectAnswer(3)"></button>
+    </div>
+
+    <div class="quiz-box" id="result-box">
+        <h2>Quiz Completed!</h2>
+        <h3 id="score-text">Your Score: 0 / 7</h3>
+        <button class="btn" onclick="restartQuiz()">Play Again</button>
+    </div>
+
+    <br>
+    <a href="index.html"><button class="btn">Back to Home</button></a>
+
+    <script>
+        var questions = [
+            {
+                q: "Which planet is known as the Red Planet?",
+                options: ["Venus", "Mars", "Jupiter", "Saturn"],
+                answer: 1
+            },
+            {
+                q: "What is the capital of India?",
+                options: ["Mumbai", "Kolkata", "New Delhi", "Chennai"],
+                answer: 2
+            },
+            {
+                q: "Which is the largest ocean on Earth?",
+                options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+                answer: 3
+            },
+            {
+                q: "How many continents are there in the world?",
+                options: ["5", "6", "7", "8"],
+                answer: 2
+            },
+            {
+                q: "Which gas do plants absorb from the atmosphere?",
+                options: ["Carbon Dioxide", "Oxygen", "Nitrogen", "Hydrogen"],
+                answer: 0
+            },
+            {
+                q: "Who is known as the Father of the Computer?",
+                options: ["Albert Einstein", "Charles Babbage", "Isaac Newton", "Nikola Tesla"],
+                answer: 1
+            },
+            {
+                q: "Which is the longest river in the world?",
+                options: ["Amazon River", "Ganga River", "Nile River", "Yangtze River"],
+                answer: 2
+            }
+        ];
+
+        var currentQuestion = 0;
+        var score = 0;
+
+        function loadQuestion() {
+            var qObj = questions[currentQuestion];
+            document.getElementById("progress").innerText = "Question " + (currentQuestion + 1) + " of " + questions.length;
+            document.getElementById("question").innerText = qObj.q;
+
+            var buttons = document.getElementsByClassName("option");
+            for (var i = 0; i < 4; i++) {
+                buttons[i].innerText = qObj.options[i];
+            }
+        }
+
+        function selectAnswer(choice) {
+            if (choice === questions[currentQuestion].answer) {
+                score++;
+            }
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById("quiz-box").style.display = "none";
+                document.getElementById("result-box").style.display = "block";
+                document.getElementById("score-text").innerText = "Your Score: " + score + " / " + questions.length;
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById("result-box").style.display = "none";
+            document.getElementById("quiz-box").style.display = "block";
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+
+</body>
+</html>

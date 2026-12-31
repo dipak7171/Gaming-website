@@ -1,0 +1,104 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: black;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+
+}
+
+.game-container{
+
+text-align: center; 
+
+}
+
+h1{
+    color: #14c85c;
+    margin-bottom: 2px;
+}
+
+h2{
+    margin-bottom: 15px;
+
+}
+
+#game-board{
+    width: 400px;
+    height: 400px;
+    
+    background-color:#222222;
+
+    border: 3px solid lightgreen;
+
+    margin: auto;
+
+    position: relative;
+    overflow: hidden;
+
+}
+
+p{
+    margin-top: 15px;
+    color: gray;
+}
+
+.snake{
+    width: 20px;
+    height: 20px;
+
+    background-color: green;
+
+    position: absolute;
+
+    border: 1px solid black;
+
+}
+
+.food{
+    width: 20px;
+    height: 20px;
+
+    background-color: red;
+
+    border-radius: 50%;
+
+    position : absolute;
+    
+}
+#game-over {
+    text-align: center;
+    margin-top: 15px;
+   
+    color: red;
+    font-size: 30px;
+}
+
+#game-over h2 {
+   
+}
+
+#game-over button {
+    background-color: rgb(14, 236, 7);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+  
+
+}
+
+#game-over button:hover {
+    background-color: #16a34a;
+}
